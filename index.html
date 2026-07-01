@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đấu Trường Tiếng Anh Lớp 5 - Chinh Phục Điểm 10</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Nunito) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#F5F3FF', // Lavender light background
+                            primary: '#6366F1', // Indigo
+                            secondary: '#8B5CF6', // Purple
+                            accent: '#EC4899', // Pink
+                            pastelGreen: '#DEF7EC',
+                            pastelRed: '#FDE8E8',
+                            pastelYellow: '#FEF3C7',
+                            pastelBlue: '#E1EFFE'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #F5F3FF;
+        }
+        /* 3D Flip Card Effect */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Word Chip Animations */
+        .word-chip {
+            transition: all 0.2s ease;
+        }
+        .word-chip:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-gray-800 selection:bg-brand-primary selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-purple-100 sticky top-0 z-50 shadow-sm transition-all">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button onclick="goToHome()" class="flex items-center gap-2 text-brand-primary font-extrabold text-lg hover:opacity-85 active:scale-95 transition">
+                <span class="text-2xl">🇬🇧</span>
+                <span class="tracking-wide hidden sm:inline">English Arena Class 5</span>
+                <span class="tracking-wide sm:hidden">English 5</span>
+            </button>
+            <div id="header-stats" class="hidden flex items-center gap-4 text-sm font-bold text-gray-600">
+                <div class="flex items-center gap-1.5 bg-yellow-100 text-yellow-800 px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-star text-amber-500 animate-pulse"></i>
+                    <span id="header-score">0 pts</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-indigo-100 text-indigo-800 px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-tasks text-brand-primary"></i>
+                    <span id="header-progress">0/0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 flex flex-col justify-start">
+        
+        <!-- Welcome Screen -->
+        <section id="screen-welcome" class="space-y-8 py-4">
+            <div class="text-center space-y-3">
+                <span class="text-5xl sm:text-6xl inline-block animate-bounce mb-2">🚀</span>
+                <h1 class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary tracking-tight">
+                    ĐẤU TRƯỜNG TIẾNG ANH LỚP 5
+                </h1>
+                <p class="text-base sm:text-lg text-gray-500 max-w-xl mx-auto font-medium leading-relaxed">
+                    Chào mừng con đến với vương quốc thử thách Tiếng Anh. Hãy vượt qua các đề ôn tập lí thú từ Đề 6 đến Đề 10 để tự tin bứt phá lên lớp 6 nhé!
+                </p>
+            </div>
+
+            <!-- Profile Entry -->
+            <div class="bg-white p-6 rounded-3xl border border-purple-100 shadow-lg max-w-md mx-auto space-y-4">
+                <label class="block text-gray-700 font-bold text-sm">Nhập tên của con để bắt đầu thử thách:</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-indigo-400">
+                        <i class="fa-solid fa-gamepad text-lg"></i>
+                    </span>
+                    <input type="text" id="player-name" placeholder="Hiệp sĩ Anh ngữ nhí..." value="Hiệp Sĩ Anh Ngữ"
+                        class="w-full pl-10 pr-4 py-3 border-2 border-purple-100 rounded-2xl outline-none focus:border-brand-primary transition font-bold text-gray-700">
+                </div>
+            </div>
+
+            <!-- Exam Grid -->
+            <div class="space-y-4">
+                <h2 class="text-xl font-extrabold text-gray-800 text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-scroll text-brand-secondary"></i> Chọn Đề Thi Chinh Phục
+                </h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Đề 6 -->
+                    <button onclick="startExam(6)" class="group text-left bg-white border border-purple-100 hover:border-brand-primary hover:shadow-xl rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44 shadow-sm">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-lg">ĐỀ ÔN TẬP 6</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">🍉</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-800 group-hover:text-brand-primary transition">Thử Thách Khởi Động</h3>
+                            <p class="text-xs text-gray-500 line-clamp-2">Phát âm đuôi -ed/-s, điền giới từ, hỏi đáp dã ngoại và sắp xếp câu hoàn chỉnh.</p>
+                        </div>
+                        <div class="text-xs font-bold text-brand-primary flex items-center gap-1 mt-2">
+                            Bắt đầu ôn tập <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Đề 7 -->
+                    <button onclick="startExam(7)" class="group text-left bg-white border border-purple-100 hover:border-purple-400 hover:shadow-xl rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44 shadow-sm">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-1 rounded-lg">ĐỀ ÔN TẬP 7</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">🦖</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-800 group-hover:text-brand-secondary transition">Vượt Chướng Ngại Vật</h3>
+                            <p class="text-xs text-gray-500 line-clamp-2">Nghe điền thông tin chuyến đi bảo tàng, so sánh hơn, từ vựng vũ trụ và đọc hiểu các mùa.</p>
+                        </div>
+                        <div class="text-xs font-bold text-brand-secondary flex items-center gap-1 mt-2">
+                            Bắt đầu ôn tập <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Đề 8 -->
+                    <button onclick="startExam(8)" class="group text-left bg-white border border-purple-100 hover:border-pink-400 hover:shadow-xl rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44 shadow-sm">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-pink-100 text-pink-800 text-xs font-bold px-2.5 py-1 rounded-lg">ĐỀ ÔN TẬP 8</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">🎄</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-800 group-hover:text-pink-600 transition">Tăng Tốc Vượt Trội</h3>
+                            <p class="text-xs text-gray-500 line-clamp-2">Nghe hiểu môn học ưa thích, từ vựng Giáng sinh, trạng từ tần suất và kỳ nghỉ của Lucy.</p>
+                        </div>
+                        <div class="text-xs font-bold text-brand-accent flex items-center gap-1 mt-2">
+                            Bắt đầu ôn tập <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Đề 9 -->
+                    <button onclick="startExam(9)" class="group text-left bg-white border border-purple-100 hover:border-amber-400 hover:shadow-xl rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44 shadow-sm">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-lg">ĐỀ ÔN TẬP 9</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">🎈</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-800 group-hover:text-amber-600 transition">Luyện Tập Chuyên Sâu</h3>
+                            <p class="text-xs text-gray-500 line-clamp-2">Phát âm trọng âm từ vựng, ngày lễ Quốc tế thiếu nhi, kỳ nghỉ Tết Dương lịch của Maya.</p>
+                        </div>
+                        <div class="text-xs font-bold text-brand-accent flex items-center gap-1 mt-2">
+                            Bắt đầu ôn tập <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Đề 10 -->
+                    <button onclick="startExam(10)" class="group text-left bg-white border border-purple-100 hover:border-emerald-400 hover:shadow-xl rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44 shadow-sm">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-lg">ĐỀ ÔN TẬP 10</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">✈️</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-800 group-hover:text-emerald-600 transition">Chinh Phục Đỉnh Cao</h3>
+                            <p class="text-xs text-gray-500 line-clamp-2">Nhận biết tranh ảnh qua mô tả, nghe đúng sai hội thoại bác sĩ, nghề nghiệp tương lai.</p>
+                        </div>
+                        <div class="text-xs font-bold text-emerald-600 flex items-center gap-1 mt-2">
+                            Bắt đầu ôn tập <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+
+                    <!-- Đại Chiến Tổng Hợp -->
+                    <button onclick="startExam('mix')" class="group text-left bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200 hover:border-indigo-400 hover:shadow-xl rounded-3xl p-5 transition duration-300 transform active:scale-[0.98] flex flex-col justify-between h-44 relative overflow-hidden shadow-md">
+                        <div class="absolute right-0 bottom-0 text-7xl opacity-10 select-none translate-x-4 translate-y-4">🏆</div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">SIÊU THỬ THÁCH</span>
+                                <span class="text-2xl group-hover:scale-110 transition duration-300">👑</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-gray-900 group-hover:text-indigo-700 transition">Đại Chiến Tổng Hợp</h3>
+                            <p class="text-xs text-gray-600 line-clamp-2 font-medium">Trộn ngẫu nhiên câu hỏi từ tất cả các đề 6, 7, 8, 9, 10 để tổng ôn luyện kiến thức!</p>
+                        </div>
+                        <div class="text-xs font-bold text-indigo-600 flex items-center gap-1 mt-2">
+                            Chinh phục ngay <i class="fa-solid fa-rocket group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="screen-game" class="hidden space-y-6 py-2">
+            
+            <!-- Question Header Information -->
+            <div class="bg-white rounded-3xl border border-purple-50 shadow-sm p-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span id="game-exam-badge" class="bg-brand-pastelPurple text-brand-secondary text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wider">
+                        EXAM 6
+                    </span>
+                    <span id="game-player-display" class="font-extrabold text-gray-700 text-sm">
+                        Sĩ tử: --
+                    </span>
+                </div>
+                <div>
+                    <button onclick="confirmExitGame()" class="text-xs font-extrabold text-gray-400 hover:text-red-500 px-3 py-2 rounded-xl hover:bg-red-50 transition active:scale-95 flex items-center gap-1">
+                        Thoát <i class="fa-solid fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Custom Progress Bar -->
+            <div class="space-y-2">
+                <div class="flex justify-between text-xs font-bold text-gray-500 uppercase tracking-wider px-1">
+                    <span id="question-index-display">Question 1 / 10</span>
+                    <span id="question-progress-percent">10% Completed</span>
+                </div>
+                <div class="w-full bg-purple-100 h-3.5 rounded-full overflow-hidden p-0.5">
+                    <div id="game-progress-bar" class="bg-gradient-to-r from-brand-secondary to-brand-primary h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- Listening Widget (Will auto toggle display) -->
+            <div id="listening-widget" class="hidden bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-fade-in">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-primary flex items-center justify-center text-white text-xl animate-pulse">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-black text-brand-secondary uppercase tracking-wider block">Listening Skill Challenge</span>
+                        <p class="text-sm font-bold text-gray-700">Hãy nhấn nút bên phải để nghe giọng đọc và trả lời câu hỏi nhé!</p>
+                    </div>
+                </div>
+                <button id="btn-audio-speak" class="w-full sm:w-auto bg-brand-primary hover:bg-indigo-700 text-white font-black px-6 py-3 rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-indigo-100 transition active:scale-95">
+                    <i class="fa-solid fa-play"></i> Play Sound (Nghe)
+                </button>
+            </div>
+
+            <!-- MAIN QUESTION BOX -->
+            <div class="bg-white rounded-3xl border border-purple-100 shadow-md overflow-hidden transition-all duration-300">
+                
+                <!-- Question Title Banner -->
+                <div class="bg-gradient-to-r from-gray-50 to-white border-b border-purple-50 p-5 sm:p-6 flex items-start gap-4">
+                    <div class="text-2xl mt-0.5" id="question-icon">💡</div>
+                    <div class="space-y-1 w-full">
+                        <span class="text-xs font-extrabold text-brand-secondary uppercase tracking-wider block" id="question-type-label">Trắc nghiệm</span>
+                        <div id="question-text" class="text-lg sm:text-xl font-bold text-gray-900 leading-snug">
+                            Loading question...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Answer Workspace -->
+                <div class="p-6 sm:p-8 bg-gray-50/40" id="answer-workspace">
+                    <!-- Dynamic rendering area -->
+                </div>
+
+                <!-- Feedback Panel (Renders post-submission) -->
+                <div id="feedback-panel" class="hidden border-t p-6 transition-all duration-300">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl" id="feedback-icon">🎉</div>
+                        <div class="space-y-1 flex-grow">
+                            <h4 id="feedback-title" class="font-black text-lg">Excellent! You are correct.</h4>
+                            <div id="feedback-explanation" class="text-sm text-gray-600 font-medium whitespace-pre-line leading-relaxed">
+                                Explanation...
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="nextQuestion()" class="bg-gray-900 hover:bg-black text-white font-black px-6 py-3 rounded-2xl transition active:scale-95 flex items-center gap-2 shadow-lg shadow-gray-200">
+                            Tiếp theo <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Submit Panel (Before submission) -->
+                <div id="action-footer" class="border-t border-purple-50 p-6 flex justify-between items-center bg-white">
+                    <div class="text-xs text-gray-400 font-bold">
+                        <i class="fa-solid fa-shield-halved text-brand-secondary mr-1"></i> Làm bài thật tự tin và cẩn thận nhé!
+                    </div>
+                    <button id="btn-submit" onclick="submitAnswer()" class="bg-brand-primary hover:bg-indigo-700 text-white font-black px-8 py-3.5 rounded-2xl shadow-lg shadow-indigo-100 hover:shadow-indigo-200 transition active:scale-95 flex items-center gap-2">
+                        Kiểm tra kết quả <i class="fa-solid fa-check-circle"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Score display -->
+            <div class="flex justify-center gap-4">
+                <div class="bg-emerald-50 text-emerald-800 border border-emerald-100 px-5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 shadow-sm">
+                    <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+                    Số câu Đúng: <span id="stats-correct" class="font-extrabold text-base">0</span>
+                </div>
+                <div class="bg-rose-50 text-rose-800 border border-rose-100 px-5 py-2.5 rounded-2xl text-xs font-bold flex items-center gap-2 shadow-sm">
+                    <span class="w-2.5 h-2.5 bg-rose-500 rounded-full"></span>
+                    Cần xem lại: <span id="stats-incorrect" class="font-extrabold text-base">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Finish Screen -->
+        <section id="screen-score" class="hidden space-y-8 py-8 text-center">
+            <div class="space-y-4">
+                <div class="text-7xl sm:text-8xl animate-bounce">🏆</div>
+                <h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-none">
+                    CHÚC MỪNG CON ĐÃ HOÀN THÀNH!
+                </h1>
+                <p class="text-base sm:text-lg text-gray-500 font-medium max-w-lg mx-auto">
+                    Hiệp sĩ <span id="score-player-name" class="font-black text-brand-primary text-lg">--</span> đã xuất sắc vượt qua các câu hỏi ôn tập một cách tuyệt diệu!
+                </p>
+            </div>
+
+            <!-- Large Score Display panel -->
+            <div class="bg-white rounded-3xl border border-purple-100 shadow-xl max-w-md mx-auto p-8 relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-24 h-24 bg-brand-pastelYellow rounded-full blur-2xl opacity-50"></div>
+                <div class="absolute -bottom-10 -right-10 w-24 h-24 bg-brand-pastelGreen rounded-full blur-2xl opacity-50"></div>
+                
+                <div class="relative space-y-6">
+                    <!-- Circular Scoreboard -->
+                    <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 p-1 shadow-lg shadow-amber-100">
+                        <div class="w-full h-full rounded-full bg-white flex flex-col items-center justify-center">
+                            <span class="text-xs font-black text-amber-600 uppercase tracking-wider">Score</span>
+                            <span id="score-total" class="text-4xl font-black text-gray-900">100</span>
+                        </div>
+                    </div>
+
+                    <!-- Details Grid -->
+                    <div class="grid grid-cols-2 gap-4 border-t border-purple-50 pt-6">
+                        <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-100/50">
+                            <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider block">Correct</span>
+                            <span id="score-correct-count" class="text-2xl font-black text-emerald-800">0</span>
+                            <span class="text-xs text-gray-400 block font-semibold">câu đúng</span>
+                        </div>
+                        <div class="bg-rose-50/60 p-4 rounded-2xl border border-rose-100/50">
+                            <span class="text-xs font-bold text-rose-600 uppercase tracking-wider block">Review</span>
+                            <span id="score-incorrect-count" class="text-2xl font-black text-rose-800">0</span>
+                            <span class="text-xs text-gray-400 block font-semibold">cần xem lại</span>
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Banner -->
+                    <div class="space-y-1.5 bg-purple-50 p-4 rounded-2xl">
+                        <span class="text-xs font-bold text-brand-secondary uppercase tracking-wide">Đánh giá danh dự</span>
+                        <div id="stars-container" class="text-3xl text-amber-400 flex justify-center gap-1">
+                            <!-- Stars generated dynamically -->
+                        </div>
+                        <p id="evaluation-text" class="text-sm text-gray-700 font-extrabold pt-1">Thật xuất sắc! Con rất có khiếu Tiếng Anh đó nhé!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- End Game Actions -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-sm mx-auto">
+                <button onclick="goToHome()" class="w-full bg-gray-900 hover:bg-black text-white font-black px-6 py-4 rounded-2xl shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-house"></i> Trang chủ
+                </button>
+                <button id="btn-replay" class="w-full bg-brand-primary hover:bg-indigo-700 text-white font-black px-6 py-4 rounded-2xl shadow-md hover:shadow-indigo-100 transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-redo"></i> Luyện tập lại Đề này
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Dialog Popup -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Overlay -->
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeConfirmModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-purple-50">
+                <div class="bg-white px-6 pt-6 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 text-red-600 sm:mx-0 sm:h-10 sm:w-10">
+                            <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-lg leading-6 font-extrabold text-gray-900" id="modal-title">Dừng cuộc chơi?</h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500 font-bold">Con có chắc muốn rời trận thi đấu tiếng anh này không? Tiến trình bài làm sẽ bị hủy đấy nhé.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-55 px-6 py-4 sm:px-6 sm:flex sm:flex-row-reverse gap-2">
+                    <button type="button" onclick="confirmExitToHome()" class="w-full inline-flex justify-center rounded-2xl border border-transparent shadow-sm px-4 py-2.5 bg-red-600 text-base font-black text-white hover:bg-red-700 sm:ml-3 sm:w-auto sm:text-sm transition active:scale-95">
+                        Thoát ngay
+                    </button>
+                    <button type="button" onclick="closeConfirmModal()" class="mt-3 w-full inline-flex justify-center rounded-2xl border border-gray-300 shadow-sm px-4 py-2.5 bg-white text-base font-extrabold text-gray-700 hover:bg-gray-55 sm:mt-0 sm:w-auto sm:text-sm transition active:scale-95">
+                        Tiếp tục học
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DATABASE SCRIPTS -->
+    <script>
+        const QUESTIONS = [
+            // ===================================
+            // ĐỀ ÔN TẬP HÈ - ĐỀ 6
+            // ===================================
+            {
+                id: 1, exam: 6, type: 'choice', icon: '🗣️', typeLabel: 'Pronunciation (Phát âm)',
+                question: 'Chọn từ có phần gạch chân phát âm khác với các từ còn lại:<br>A. clean<u>ed</u> | B. stay<u>ed</u> | C. paint<u>ed</u>',
+                options: [
+                    { key: 'A', text: 'cleaned' },
+                    { key: 'B', text: 'stayed' },
+                    { key: 'C', text: 'painted' }
+                ],
+                correct: 'C',
+                explanation: 'painted phát âm là /ɪd/. Hai từ còn lại (cleaned, stayed) phát âm đuôi là /d/.'
+            },
+            {
+                id: 2, exam: 6, type: 'choice', icon: '🗣️', typeLabel: 'Pronunciation (Phát âm)',
+                question: 'Chọn từ có phần gạch chân phát âm khác với các từ còn lại:<br>A. play<u>s</u> | B. cook<u>s</u> | C. hat<u>s</u>',
+                options: [
+                    { key: 'A', text: 'plays' },
+                    { key: 'B', text: 'cooks' },
+                    { key: 'C', text: 'hats' }
+                ],
+                correct: 'A',
+                explanation: 'plays phát âm là /z/. Hai từ còn lại phát âm là /s/ vì kết thúc bằng âm vô thanh (/k/, /t/).'
+            },
+            {
+                id: 3, exam: 6, type: 'choice', icon: '🗣️', typeLabel: 'Pronunciation (Phát âm)',
+                question: 'Chọn từ có phần gạch chân phát âm khác với các từ còn lại:<br>A. watch<u>ed</u> | B. receiv<u>ed</u> | C. wash<u>ed</u>',
+                options: [
+                    { key: 'A', text: 'watched' },
+                    { key: 'B', text: 'received' },
+                    { key: 'C', text: 'washed' }
+                ],
+                correct: 'B',
+                explanation: 'received phát âm phát đuôi là /d/. Hai từ còn lại (watched, washed) phát âm là /t/ vì kết thúc bằng âm /tʃ/ và /ʃ/.'
+            },
+            {
+                id: 4, exam: 6, type: 'choice', icon: '🔊', typeLabel: 'Listening Match (Nghe và chọn quốc gia)',
+                question: '<b>Nghe và chọn quốc gia đúng:</b> "Sawatdee! We are from Thailand."',
+                audioText: 'Sawatdee! We are from Thailand.',
+                options: [
+                    { key: 'A', text: 'Singapore 🇸🇬' },
+                    { key: 'B', text: 'Viet Nam 🇻🇳' },
+                    { key: 'C', text: 'Cambodia 🇰🇭' },
+                    { key: 'D', text: 'Thailand 🇹🇭' }
+                ],
+                correct: 'D',
+                explanation: 'Lời thoại phát âm "Thailand", là nước Thái Lan với biểu tượng nón vàng rực rỡ!'
+            },
+            {
+                id: 5, exam: 6, type: 'choice', icon: '❓', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: '_______ he usually _________ basketball after school?',
+                options: [
+                    { key: 'A', text: 'Does – play' },
+                    { key: 'B', text: 'Do – play' },
+                    { key: 'C', text: 'Does – plays' },
+                    { key: 'D', text: 'Is – playing' }
+                ],
+                correct: 'A',
+                explanation: 'Chủ ngữ "he" đi với trợ động từ "Does", và động từ theo sau giữ nguyên mẫu "play".'
+            },
+            {
+                id: 6, exam: 6, type: 'choice', icon: '🥒', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: 'Could I have ______ cucumber?',
+                options: [
+                    { key: 'A', text: 'a' },
+                    { key: 'B', text: 'an' },
+                    { key: 'C', text: 'some' },
+                    { key: 'D', text: 'any' }
+                ],
+                correct: 'A',
+                explanation: '"cucumber" bắt đầu bằng phụ âm /k/, là danh từ đếm được số ít nên ta dùng mạo từ "a".'
+            },
+            {
+                id: 7, exam: 6, type: 'choice', icon: '🍳', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: 'Did your sister cook good food? – Yes, she ________.',
+                options: [
+                    { key: 'A', text: 'do' },
+                    { key: 'B', text: 'did' },
+                    { key: 'C', text: 'does' },
+                    { key: 'D', text: 'cooked' }
+                ],
+                correct: 'B',
+                explanation: 'Câu hỏi ở thì quá khứ đơn "Did your sister...?", trả lời Yes, she "did".'
+            },
+            {
+                id: 8, exam: 6, type: 'choice', icon: '🚗', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: 'There weren’t _______ cars in your town 100 years ago.',
+                options: [
+                    { key: 'A', text: 'any' },
+                    { key: 'B', text: 'some' },
+                    { key: 'C', text: 'a' },
+                    { key: 'D', text: 'many' }
+                ],
+                correct: 'A',
+                explanation: 'Trong câu phủ định số nhiều (There weren\'t...), ta dùng lượng từ "any".'
+            },
+            {
+                // He has music _______ Fridays.
+                id: 9, exam: 6, type: 'choice', icon: '📅', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: 'He has music _______ Fridays.',
+                options: [
+                    { key: 'A', text: 'at' },
+                    { key: 'B', text: 'on' },
+                    { key: 'C', text: 'in' },
+                    { key: 'D', text: 'to' }
+                ],
+                correct: 'B',
+                explanation: 'Chúng ta sử dụng giới từ "on" trước các ngày trong tuần (Fridays).'
+            },
+            {
+                id: 10, exam: 6, type: 'choice', icon: '🧺', typeLabel: 'Reading Comprehension (Đọc tranh trả lời)',
+                question: '<b>[Picnic Scene]</b> Cả gia đình đang có buổi dã ngoại vui vẻ bên hồ dưới tán cây lớn 🌳. <br>Bố và con trai đang ở dưới sông chèo thuyền 🚣, mẹ đang cầm một trái táo đỏ mọng 🍎, chị gái đang tựa gốc cây đọc sách 📖. Trên thảm cỏ có giỏ thức ăn đựng 4 cái bánh kẹp (sandwiches) và 3 quả táo. <br><br><b>How many sandwiches are there?</b>',
+                options: [
+                    { key: 'A', text: 'There are two sandwiches.' },
+                    { key: 'B', text: 'There are three sandwiches.' },
+                    { key: 'C', text: 'There are four sandwiches.' }
+                ],
+                correct: 'C',
+                explanation: 'Theo mô tả của tranh dã ngoại, có tổng cộng 4 cái bánh kẹp (four sandwiches).'
+            },
+            {
+                id: 11, exam: 6, type: 'choice', icon: '📖', typeLabel: 'Reading Comprehension (Đọc tranh trả lời)',
+                question: '<b>What is the sister under the tree doing?</b>',
+                options: [
+                    { key: 'A', text: 'She is eating.' },
+                    { key: 'B', text: 'She is reading a book.' },
+                    { key: 'C', text: 'She is sleeping.' }
+                ],
+                correct: 'B',
+                explanation: 'Người chị gái ngồi tựa gốc cây đang đọc sách (reading a book).'
+            },
+            {
+                id: 12, exam: 6, type: 'fill', icon: '🚣', typeLabel: 'Fill in the blank (Điền từ)',
+                question: '<b>The father and the boy are in the _______.</b> (Điền 1 từ tiếng Anh chỉ hồ nước hoặc con thuyền, ví dụ: "lake" hoặc "boat" hoặc "river")',
+                correct: ['boat', 'lake', 'river'],
+                explanation: 'Bố và con trai đang ngồi chèo thuyền (boat) dưới mặt hồ/sông (lake/river).'
+            },
+            {
+                id: 13, exam: 6, type: 'choice', icon: '🍎', typeLabel: 'Reading Comprehension (Đọc tranh trả lời)',
+                question: '<b>The mother is eating a _______.</b>',
+                options: [
+                    { key: 'A', text: 'apple' },
+                    { key: 'B', text: 'sandwich' },
+                    { key: 'C', text: 'banana' }
+                ],
+                correct: 'A',
+                explanation: 'Người mẹ đang cầm ăn một trái táo (apple).'
+            },
+            {
+                id: 14, exam: 6, type: 'choice', icon: '🍎', typeLabel: 'Reading Comprehension (Đọc tranh trả lời)',
+                question: '<b>How many apples are there on the picnic mat?</b>',
+                options: [
+                    { key: 'A', text: 'There is one apple.' },
+                    { key: 'B', text: 'There are three apples.' },
+                    { key: 'C', text: 'There are five apples.' }
+                ],
+                correct: 'B',
+                explanation: 'Trên tấm thảm picnic có 3 quả táo (three apples).'
+            },
+            {
+                id: 15, exam: 6, type: 'reorder', icon: '🧩', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                question: 'Sắp xếp các từ sau thành câu hỏi hoàn chỉnh:',
+                sentence: 'Were your friends at the park?',
+                words: ['Were', 'your', 'friends', 'at', 'the', 'park?'],
+                explanation: 'Câu hỏi thì quá khứ đơn với To Be: Were + S + giới từ chỉ vị trí? => Were your friends at the park?'
+            },
+            {
+                id: 16, exam: 6, type: 'reorder', icon: '🧅', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                question: 'Sắp xếp các từ sau thành câu khẳng định:',
+                sentence: 'There are some onions on the table.',
+                words: ['There', 'are', 'some', 'onions', 'on', 'the', 'table.'],
+                explanation: 'Cấu trúc "There are + some + danh từ số nhiều + vị trí" => There are some onions on the table.'
+            },
+            {
+                id: 17, exam: 6, type: 'reorder', icon: '🛍️', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                question: 'Sắp xếp các từ sau thành câu hoàn chỉnh:',
+                sentence: 'She often goes to the shopping mall with her friends.',
+                words: ['She', 'often', 'goes', 'to', 'the', 'shopping', 'mall', 'with', 'her', 'friends.'],
+                explanation: 'Chủ ngữ + Trạng từ tần suất + Động từ + Trực tân ngữ + Trạng ngữ => She often goes to the shopping mall with her friends.'
+            },
+            {
+                id: 18, exam: 6, type: 'reorder', icon: '🎂', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                question: 'Sắp xếp các từ sau thành câu hoàn chỉnh:',
+                sentence: 'My birthday is in October.',
+                words: ['My', 'birthday', 'is', 'in', 'October.'],
+                explanation: 'Sinh nhật của tôi vào tháng 10 => My birthday is in October.'
+            },
+            {
+                id: 19, exam: 6, type: 'reorder', icon: '🏖️', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                question: 'Sắp xếp các từ sau thành câu hỏi hoàn chỉnh:',
+                sentence: 'Did you enjoy the vacation?',
+                words: ['Did', 'you', 'enjoy', 'the', 'vacation?'],
+                explanation: 'Trợ động từ Did + S + V nguyên mẫu? => Did you enjoy the vacation?'
+            },
+
+            // ===================================
+            // ĐỀ ÔN TẬP HÈ - ĐỀ 7
+            // ===================================
+            {
+                id: 20, exam: 7, type: 'choice', icon: '🔊', typeLabel: 'Listening Multi-Choice (Nghe chọn đáp án)',
+                question: '<b>Nghe và chọn thông tin đúng:</b> "Landmark 81 is 461.2 meters tall and has 81 floors."',
+                audioText: 'Landmark eighty one is 461.2 meters tall and has 81 floors.',
+                options: [
+                    { key: 'A', text: 'apartments' },
+                    { key: 'B', text: 'floors' },
+                    { key: 'C', text: 'elevators' }
+                ],
+                correct: 'B',
+                explanation: 'Toà nhà Landmark 81 cao 461.2m và có 81 tầng (81 floors).'
+            },
+            {
+                id: 21, exam: 7, type: 'choice', icon: '🔊', typeLabel: 'Listening Multi-Choice (Nghe chọn đáp án)',
+                question: '<b>Nghe và chọn hành động đúng:</b> "The dog is chasing the mail man."',
+                audioText: 'The dog is chasing the mail man.',
+                options: [
+                    { key: 'A', text: 'chasing' },
+                    { key: 'B', text: 'biting' },
+                    { key: 'C', text: 'shouting' }
+                ],
+                correct: 'A',
+                explanation: 'Chú chó đang rượt đuổi người đưa thư (chasing).'
+            },
+            {
+                id: 22, exam: 7, type: 'choice', icon: '🔊', typeLabel: 'Listening Multi-Choice (Nghe chọn đáp án)',
+                question: '<b>Nghe và điền loại đồ ăn đúng:</b> "Healthy food is good for children and adults."',
+                audioText: 'Healthy food is good for children and adults.',
+                options: [
+                    { key: 'A', text: 'Fast' },
+                    { key: 'B', text: 'Junk' },
+                    { key: 'C', text: 'Healthy' }
+                ],
+                correct: 'C',
+                explanation: 'Thức ăn lành mạnh (Healthy food) rất tốt cho cả người lớn lẫn trẻ nhỏ.'
+            },
+            {
+                id: 23, exam: 7, type: 'choice', icon: '🔊', typeLabel: 'Listening Multi-Choice (Nghe chọn đáp án)',
+                question: '<b>Nghe và chọn địa danh phù hợp:</b> "This road is so narrow and dangerous to drive."',
+                audioText: 'This road is so narrow and dangerous to drive.',
+                options: [
+                    { key: 'A', text: 'bridge' },
+                    { key: 'B', text: 'road' },
+                    { key: 'C', text: 'tunnel' }
+                ],
+                correct: 'B',
+                explanation: 'Con đường này thật hẹp và nguy hiểm để lái xe (road).'
+            },
+            {
+                id: 24, exam: 7, type: 'fill', icon: '🔊', typeLabel: 'Listening Fill-in (Nghe điền thông tin)',
+                question: '<b>Nghe đoạn văn nói về chuyến đi bảo tàng và hoàn thành thông tin:</b><br>"We went to the history museum by bus. The tour started at nine o\'clock."',
+                audioText: 'We went to the history museum by bus. The tour started at nine o clock.',
+                questionLabel: '1. Go by: ',
+                correct: ['bus'],
+                explanation: 'Chúng tôi đến bảo tàng lịch sử bằng xe buýt (bus).'
+            },
+            {
+                id: 25, exam: 7, type: 'fill', icon: '🔊', typeLabel: 'Listening Fill-in (Nghe điền thông tin)',
+                question: '<b>Nghe đoạn văn nói về chuyến đi bảo tàng và hoàn thành thông tin:</b><br>"We went to the history museum by bus. The tour started at nine o\'clock."',
+                audioText: 'We went to the history museum by bus. The tour started at nine o clock.',
+                questionLabel: '2. Time to start: at _______ o’clock (Nhập số bằng chữ tiếng Anh)',
+                correct: ['nine', '9'],
+                explanation: 'Chuyến tham quan bắt đầu lúc 9 giờ (nine o\'clock).'
+            },
+            {
+                id: 26, exam: 7, type: 'fill', icon: '🔊', typeLabel: 'Listening Fill-in (Nghe điền thông tin)',
+                question: '<b>Nghe đoạn văn và điền thông tin:</b><br>"I went to the museum with my classmates. Inside, we can see lots of dinosaur bones."',
+                audioText: 'I went to the museum with my classmates. Inside, we can see lots of dinosaur bones.',
+                questionLabel: '3. Go with: ',
+                correct: ['classmates', 'friends', 'classmate'],
+                explanation: 'Bạn ấy đã đi đến bảo tàng cùng với những người bạn học của mình (classmates).'
+            },
+            {
+                id: 27, exam: 7, type: 'fill', icon: '🔊', typeLabel: 'Listening Fill-in (Nghe điền thông tin)',
+                question: '<b>Nghe đoạn văn và điền thông tin:</b><br>"Inside, we can see lots of dinosaur bones."',
+                audioText: 'Inside, we can see lots of dinosaur bones.',
+                questionLabel: '4. Can see: lots of _______ bones',
+                correct: ['dinosaur', 'dinosaurs'],
+                explanation: 'Bên trong bảo tàng, học sinh được thấy rất nhiều bộ xương khủng long (dinosaur bones).'
+            },
+            {
+                id: 28, exam: 7, type: 'fill', icon: '🔊', typeLabel: 'Listening Fill-in (Nghe điền thông tin)',
+                question: '<b>Nghe đoạn văn và điền thông tin:</b><br>"At the gift shop, they bought some models."',
+                audioText: 'At the gift shop, they bought some models.',
+                questionLabel: '5. They bought: some _______',
+                correct: ['models', 'souvenirs', 'model'],
+                explanation: 'Ở cửa hàng lưu niệm, họ đã mua những chiếc mô hình lắp ráp xinh xắn (models).'
+            },
+            {
+                id: 29, exam: 7, type: 'choice', icon: '👀', typeLabel: 'Grammar Choice (Chọn ngữ pháp đúng)',
+                question: 'She _________ her friends last night.',
+                options: [
+                    { key: 'A', text: 'saw' },
+                    { key: 'B', text: 'sees' },
+                    { key: 'C', text: 'seen' },
+                    { key: 'D', text: 'is seeing' }
+                ],
+                correct: 'A',
+                explanation: 'Trạng từ "last night" báo hiệu thì quá khứ đơn, vì vậy ta dùng động từ cột 2 là "saw".'
+            },
+            {
+                id: 30, exam: 7, type: 'choice', icon: '🚪', typeLabel: 'Grammar Choice (Chọn ngữ pháp đúng)',
+                question: 'My room is_________ than my brother’s.',
+                options: [
+                    { key: 'A', text: 'big' },
+                    { key: 'B', text: 'bigger' },
+                    { key: 'C', text: 'biggest' },
+                    { key: 'D', text: 'more big' }
+                ],
+                correct: 'B',
+                explanation: 'Đây là cấu trúc so sánh hơn của tính từ ngắn: big => gấp đôi phụ âm cuối rồi thêm er thành "bigger".'
+            },
+            {
+                id: 31, exam: 7, type: 'choice', icon: '🏃‍♀️', typeLabel: 'Grammar Choice (Chọn ngữ pháp đúng)',
+                question: 'Look! Helen is running very _______.',
+                options: [
+                    { key: 'A', text: 'fast' },
+                    { key: 'B', text: 'fastly' },
+                    { key: 'C', text: 'slow' },
+                    { key: 'D', text: 'good' }
+                ],
+                correct: 'A',
+                explanation: '"fast" vừa là tính từ vừa là trạng từ, không có từ "fastly". Câu diễn tả cô ấy đang chạy rất nhanh (fast).'
+            },
+            {
+                id: 32, exam: 7, type: 'choice', icon: '🎬', typeLabel: 'Grammar Choice (Chọn ngữ pháp đúng)',
+                question: 'She is going ________ a movie with her parents tonight.',
+                options: [
+                    { key: 'A', text: 'watch' },
+                    { key: 'B', text: 'watching' },
+                    { key: 'C', text: 'to watch' },
+                    { key: 'D', text: 'watched' }
+                ],
+                correct: 'C',
+                explanation: 'Cấu trúc tương lai gần: be going + to-V (sắp sửa làm gì đó) => is going to watch.'
+            },
+            {
+                id: 33, exam: 7, type: 'choice', icon: '🏃', typeLabel: 'Grammar Choice (Chọn ngữ pháp đúng)',
+                question: 'You __________ do exercise regularly to stay healthy.',
+                options: [
+                    { key: 'A', text: 'mustn\'t' },
+                    { key: 'B', text: 'shouldn\'t' },
+                    { key: 'C', text: 'should' },
+                    { key: 'D', text: 'can\'t' }
+                ],
+                correct: 'C',
+                explanation: 'Dùng động từ khuyết thiếu khuyên bảo "should" (nên làm gì để có sức khoẻ tốt).'
+            },
+            {
+                id: 34, exam: 7, type: 'choice', icon: '🚀', typeLabel: 'Reading Definitions (Đọc đoán từ)',
+                question: 'This person travels to space on a spaceship.',
+                options: [
+                    { key: 'A', text: 'Pilot (Phi công)' },
+                    { key: 'B', text: 'Astronaut (Phi hành gia)' },
+                    { key: 'C', text: 'Doctor (Bác sĩ)' }
+                ],
+                correct: 'B',
+                explanation: 'Người du hành vào vũ trụ bằng tàu không gian gọi là Phi hành gia (Astronaut).'
+            },
+            {
+                id: 35, exam: 7, type: 'choice', icon: '🎤', typeLabel: 'Reading Definitions (Đọc đoán từ)',
+                question: 'This person sings very well and usually performs on the stage.',
+                options: [
+                    { key: 'A', text: 'Singer (Ca sĩ)' },
+                    { key: 'B', text: 'Actor (Diễn viên)' },
+                    { key: 'C', text: 'Teacher (Giáo viên)' }
+                ],
+                correct: 'A',
+                explanation: 'Người hát rất hay và hay biểu diễn trên sân khấu là Ca sĩ (Singer).'
+            },
+            {
+                id: 36, exam: 7, type: 'choice', icon: '🍂', typeLabel: 'True or False (Đọc hiểu Đúng/Sai)',
+                question: '<b>Đọc đoạn văn sau và đánh giá câu nhận định bên dưới:</b><br>"Mai loves summer. It is her favorite season because she can go to the beach with her family. In winter, she doesn\'t like going out because it\'s too cold. In fall, she always goes to the park to see the golden leaves. In spring, there are lots of beautiful flowers everywhere."<br><br><b>Mai’s favorite season is summer.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Trong bài có câu "Mai loves summer. It is her favorite season" nên câu này Đúng.'
+            },
+            {
+                id: 37, exam: 7, type: 'choice', icon: '🏖️', typeLabel: 'True or False (Đọc hiểu Đúng/Sai)',
+                question: '<b>Mai usually goes to the beach in summer.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Trong bài viết "because she can go to the beach with her family" trong mùa hè, nên câu này Đúng.'
+            },
+            {
+                id: 38, exam: 7, type: 'choice', icon: '❄️', typeLabel: 'True or False (Đọc hiểu Đúng/Sai)',
+                question: '<b>She likes going out in winter.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'F',
+                explanation: 'Đoạn văn ghi: "In winter, she doesn\'t like going out because it\'s too cold". Cô ấy KHÔNG thích đi ra ngoài vào mùa đông.'
+            },
+            {
+                id: 39, exam: 7, type: 'choice', icon: '🍂', typeLabel: 'True or False (Đọc hiểu Đúng/Sai)',
+                question: '<b>She always goes to the park in fall.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Đoạn văn có câu: "In fall, she always goes to the park to see the golden leaves" nên câu này Đúng.'
+            },
+            {
+                id: 40, exam: 7, type: 'choice', icon: '🌸', typeLabel: 'True or False (Đọc hiểu Đúng/Sai)',
+                question: '<b>There are lots of flowers in spring.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Trong bài viết: "In spring, there are lots of beautiful flowers everywhere" => Đúng.'
+            },
+            {
+                id: 41, exam: 7, type: 'reorder', icon: '🍿', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                question: 'Sắp xếp các từ thành câu hỏi hoàn chỉnh:',
+                sentence: 'Did you go to the movie theater yesterday?',
+                words: ['Did', 'you', 'go', 'to', 'the', 'movie', 'theater', 'yesterday?'],
+                explanation: 'Trợ động từ quá khứ Did + S + V + to + địa điểm + trạng từ thời gian?'
+            },
+            {
+                id: 42, exam: 7, type: 'reorder', icon: '🏢', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                question: 'Sắp xếp các từ thành câu hỏi so sánh hơn:',
+                sentence: 'Are buildings taller than houses?',
+                words: ['Are', 'buildings', 'taller', 'than', 'houses?'],
+                explanation: 'Động từ To be "Are" lên đầu câu hỏi số nhiều + Adj-er + than + N?'
+            },
+            {
+                id: 43, exam: 7, type: 'reorder', icon: '🏝️', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'They are going to visit Da Nang this summer.',
+                words: ['They', 'are', 'going', 'to', 'visit', 'Da', 'Nang', 'this', 'summer.'],
+                explanation: 'S + be going to + V (Kế hoạch tương lai vào hè này).'
+            },
+            {
+                id: 44, exam: 7, type: 'reorder', icon: '🗣️', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'You must speak politely to teachers.',
+                words: ['You', 'must', 'speak', 'politely', 'to', 'teachers.'],
+                explanation: 'Speak là động từ thường nên ta đi kèm trạng từ "politely" (lịch sự).'
+            },
+            {
+                id: 45, exam: 7, type: 'reorder', icon: '✈️', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'There will not be any long plane trips in the future.',
+                words: ['There', 'will', 'not', 'be', 'any', 'long', 'plane', 'trips', 'in', 'the', 'future.'],
+                explanation: 'Cấu trúc phủ định tương lai: There will not be + any + danh từ số nhiều.'
+            },
+
+            // ===================================
+            // ĐỀ ÔN TẬP HÈ - ĐỀ 8
+            // ===================================
+            {
+                id: 46, exam: 8, type: 'choice', icon: '🗣️', typeLabel: 'Pronunciation (Phát âm)',
+                question: 'Chọn từ có phần gạch chân phát âm khác biệt:<br>A. clean<u>ed</u> | B. stay<u>ed</u> | C. paint<u>ed</u>',
+                options: [
+                    { key: 'A', text: 'cleaned' },
+                    { key: 'B', text: 'stayed' },
+                    { key: 'C', text: 'painted' }
+                ],
+                correct: 'C',
+                explanation: 'painted phát âm kết thúc là /ɪd/. Hai từ còn lại phát âm là /d/.'
+            },
+            {
+                id: 47, exam: 8, type: 'choice', icon: '🗣️', typeLabel: 'Pronunciation (Phát âm)',
+                question: 'Chọn từ có phần gạch chân phát âm khác biệt:<br>A. us<u>ed</u> | B. plant<u>ed</u> | C. need<u>ed</u>',
+                options: [
+                    { key: 'A', text: 'used' },
+                    { key: 'B', text: 'planted' },
+                    { key: 'C', text: 'needed' }
+                ],
+                correct: 'A',
+                explanation: 'used phát âm kết thúc là /d/. Hai từ còn lại (planted, needed) kết thúc bằng /ɪd/.'
+            },
+            {
+                id: 48, exam: 8, type: 'choice', icon: '🗣️', typeLabel: 'Pronunciation (Phát âm)',
+                question: 'Chọn từ có phần gạch chân phát âm khác biệt:<br>A. watch<u>ed</u> | B. receiv<u>ed</u> | C. wash<u>ed</u>',
+                options: [
+                    { key: 'A', text: 'watched' },
+                    { key: 'B', text: 'received' },
+                    { key: 'C', text: 'washed' }
+                ],
+                correct: 'B',
+                explanation: 'received phát âm là /d/. Watched và washed phát âm đuôi là /t/.'
+            },
+            {
+                id: 49, exam: 8, type: 'choice', icon: '🔊', typeLabel: 'Listening Multi-Choice (Nghe chọn đáp án)',
+                question: '<b>Nghe và chọn môn học yêu thích của bạn Emma:</b><br>"Emma loves learning computer programming in I.T. class. Science is Bill\'s favorite subject. Nick likes drawing in Art."',
+                audioText: 'Emma loves learning computer programming in I.T. class.',
+                options: [
+                    { key: 'A', text: 'Science 🧪' },
+                    { key: 'B', text: 'Art 🎨' },
+                    { key: 'C', text: 'I.T. (Công nghệ thông tin) 💻' },
+                    { key: 'D', text: 'Vietnamese 🇻🇳' }
+                ],
+                correct: 'C',
+                explanation: 'Lập trình máy tính thuộc môn I.T (Information Technology).'
+            },
+            {
+                id: 50, exam: 8, type: 'choice', icon: '🎄', typeLabel: 'Vocabulary Choice (Từ vựng)',
+                question: 'People _______ a Christmas tree to celebrate Christmas.',
+                options: [
+                    { key: 'A', text: 'blow up' },
+                    { key: 'B', text: 'put up' },
+                    { key: 'C', text: 'clean' },
+                    { key: 'D', text: 'give' }
+                ],
+                correct: 'B',
+                explanation: 'Cụm động từ "put up a Christmas tree" nghĩa là trang trí/dựng cây thông Giáng sinh.'
+            },
+            {
+                id: 51, exam: 8, type: 'choice', icon: '🧪', typeLabel: 'Vocabulary Choice (Từ vựng)',
+                question: 'Which ______ does he like? – He likes science.',
+                options: [
+                    { key: 'A', text: 'holiday' },
+                    { key: 'B', text: 'subject' },
+                    { key: 'C', text: 'food' },
+                    { key: 'D', text: 'season' }
+                ],
+                correct: 'B',
+                explanation: 'Science (Khoa học) là một môn học (subject).'
+            },
+            {
+                id: 52, exam: 8, type: 'choice', icon: '✈️', typeLabel: 'Grammar Choice (Chọn ngữ pháp đúng)',
+                question: '______ did you get there? – I went by plane.',
+                options: [
+                    { key: 'A', text: 'What' },
+                    { key: 'B', text: 'When' },
+                    { key: 'C', text: 'How' },
+                    { key: 'D', text: 'Why' }
+                ],
+                correct: 'C',
+                explanation: 'Câu hỏi về cách thức di chuyển bằng phương tiện gì, ta dùng từ hỏi "How" (Như thế nào/Bằng cách nào).'
+            },
+            {
+                id: 53, exam: 8, type: 'choice', icon: '🚴', typeLabel: 'Grammar Choice (Chọn ngữ pháp đúng)',
+                question: 'I ______ ride my bike to school. I do it every day.',
+                options: [
+                    { key: 'A', text: 'always' },
+                    { key: 'B', text: 'sometimes' },
+                    { key: 'C', text: 'rarely' },
+                    { key: 'D', text: 'never' }
+                ],
+                correct: 'A',
+                explanation: '"Every day" (Mỗi ngày) chỉ tần suất tuyệt đối 100%, do đó dùng trạng từ "always" (Luôn luôn).'
+            },
+            {
+                id: 54, exam: 8, type: 'choice', icon: '📅', typeLabel: 'Grammar Choice (Chọn ngữ pháp đúng)',
+                question: 'Christmas Day is on December _______.',
+                options: [
+                    { key: 'A', text: 'twenty' },
+                    { key: 'B', text: 'twenty-fifth' },
+                    { key: 'C', text: 'twenty-five' },
+                    { key: 'D', text: 'twentieth' }
+                ],
+                correct: 'B',
+                explanation: 'Khi nói ngày trong tháng, ta dùng số thứ tự. Ngày 25 tháng 12 viết là "December twenty-fifth" (25th).'
+            },
+            {
+                id: 55, exam: 8, type: 'flashcard', icon: '📧', typeLabel: 'Reading Comprehension lật thẻ',
+                question: '<b>[Lucy\'s Letter] Đọc email và lật thẻ kiểm tra câu hỏi sau:</b><br>"Hi Ben, I came back from my summer vacation yesterday. I went to the beach with my family. We stayed at a beautiful hotel. The food at the hotel was delicious. We also visited a big forest nearby and walked under the green trees. It was wonderful! Love, Lucy"<br><br><b>1. Lucy came back from her summer vacation ________.</b>',
+                back: 'Yesterday (Hôm qua)'
+            },
+            {
+                id: 56, exam: 8, type: 'flashcard', icon: '🏖️', typeLabel: 'Reading Comprehension lật thẻ',
+                question: '<b>2. Lucy went to the _______ with her family.</b>',
+                back: 'Beach (Bãi biển)'
+            },
+            {
+                id: 57, exam: 8, type: 'flashcard', icon: '🏨', typeLabel: 'Reading Comprehension lật thẻ',
+                question: '<b>3. The family stayed at ________.</b>',
+                back: 'A beautiful hotel (Một khách sạn xinh đẹp)'
+            },
+            {
+                id: 58, exam: 8, type: 'flashcard', icon: '🍔', typeLabel: 'Reading Comprehension lật thẻ',
+                question: '<b>4. The food at the hotel was ________.</b>',
+                back: 'Delicious (Ngon miệng)'
+            },
+            {
+                id: 59, exam: 8, type: 'flashcard', icon: '🌲', typeLabel: 'Reading Comprehension lật thẻ',
+                question: '<b>5. Lucy and her family _______ in the forest.</b>',
+                back: 'Walked (Đi bộ)'
+            },
+            {
+                id: 60, exam: 8, type: 'reorder', icon: '🇬🇧', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'Why do you like English?',
+                words: ['Why', 'do', 'you', 'like', 'English?'],
+                explanation: 'Câu hỏi Wh-question: Why + trợ động từ do + S + V nguyên mẫu?'
+            },
+            {
+                id: 61, exam: 8, type: 'reorder', icon: '🏮', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'What do people do to celebrate Lunar New Year?',
+                words: ['What', 'do', 'people', 'do', 'to', 'celebrate', 'Lunar', 'New', 'Year?'],
+                explanation: 'Câu hỏi về hoạt động đón Tết Nguyên Đán: What do people do to celebrate...'
+            },
+            {
+                id: 62, exam: 8, type: 'reorder', icon: '🇰🇷', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'I visited Seoul last month.',
+                words: ['I', 'visited', 'Seoul', 'last', 'month.'],
+                explanation: 'Thì quá khứ đơn khẳng định: S + V-ed + địa điểm + trạng ngữ.'
+            },
+            {
+                id: 63, exam: 8, type: 'reorder', icon: '⏰', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'What time does your math class start?',
+                words: ['What', 'time', 'does', 'your', 'math', 'class', 'start?'],
+                explanation: 'Hỏi giờ giấc: What time + trợ động từ does + chủ ngữ "your math class" + động từ nguyên mẫu?'
+            },
+            {
+                id: 64, exam: 8, type: 'reorder', icon: '🏞️', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'I did not go to the lake yesterday.',
+                words: ['I', 'did', 'not', 'go', 'to', 'the', 'lake', 'yesterday.'],
+                explanation: 'Câu phủ định quá khứ đơn: S + did not + go to the lake.'
+            },
+
+            // ===================================
+            // ĐỀ ÔN TẬP HÈ - ĐỀ 9
+            // ===================================
+            {
+                id: 65, exam: 9, type: 'choice', icon: '🗣️', typeLabel: 'Word Stress Pattern (Trọng âm)',
+                question: 'Chọn từ có vị trí trọng âm khác với các từ còn lại:<br>A. Science | B. delicious | C. second',
+                options: [
+                    { key: 'A', text: 'Science (trọng âm 1)' },
+                    { key: 'B', text: 'delicious (trọng âm 2)' },
+                    { key: 'C', text: 'second (trọng âm 1)' }
+                ],
+                correct: 'B',
+                explanation: 'de-LI-cious nhấn trọng âm vào âm thứ hai. Hai từ còn lại nhấn âm thứ nhất.'
+            },
+            {
+                id: 66, exam: 9, type: 'choice', icon: '🗣️', typeLabel: 'Word Stress Pattern (Trọng âm)',
+                question: 'Chọn từ có vị trí trọng âm khác với các từ còn lại:<br>A. Geography | B. Science | C. Ethics',
+                options: [
+                    { key: 'A', text: 'Geography (trọng âm 2)' },
+                    { key: 'B', text: 'Science (trọng âm 1)' },
+                    { key: 'C', text: 'Ethics (trọng âm 1)' }
+                ],
+                correct: 'A',
+                explanation: 'ge-OG-ra-phy có trọng âm nhấn vào âm tiết thứ hai. Science và Ethics nhấn vào âm thứ nhất.'
+            },
+            {
+                id: 67, exam: 9, type: 'choice', icon: '🗣️', typeLabel: 'Word Stress Pattern (Trọng âm)',
+                question: 'Chọn từ có vị trí trọng âm khác với các từ còn lại:<br>A. teacher | B. Christmas | C. seventeen',
+                options: [
+                    { key: 'A', text: 'teacher (trọng âm 1)' },
+                    { key: 'B', text: 'Christmas (trọng âm 1)' },
+                    { key: 'C', text: 'seventeen (trọng âm 3)' }
+                ],
+                correct: 'C',
+                explanation: 'seven-TEEN có đuôi -teen được nhận trọng âm chính (âm thứ 3). Hai từ còn lại nhấn âm thứ nhất.'
+            },
+            {
+                id: 68, exam: 9, type: 'choice', icon: '🔊', typeLabel: 'Listening MCQ (Môn học yêu thích)',
+                question: '<b>Nghe hội thoại và chọn môn học yêu thích của Mai:</b><br>"Bill likes History because it has stories. Mai finds Geography very exciting."',
+                audioText: 'Mai finds Geography very exciting.',
+                options: [
+                    { key: 'A', text: 'History 📜' },
+                    { key: 'B', text: 'Science 🧪' },
+                    { key: 'C', text: 'Geography 🗺️' },
+                    { key: 'D', text: 'English 🇬🇧' }
+                ],
+                correct: 'C',
+                explanation: 'Lấy thông tin nghe: Mai finds "Geography" very exciting.'
+            },
+            {
+                id: 69, exam: 9, type: 'choice', icon: '❓', typeLabel: 'Grammar Choice (Chọn đáp án đúng)',
+                question: 'Why do you like History? – ______ I like reading stories about the past.',
+                options: [
+                    { key: 'A', text: 'So' },
+                    { key: 'B', text: 'Because' },
+                    { key: 'C', text: 'But' },
+                    { key: 'D', text: 'Although' }
+                ],
+                correct: 'B',
+                explanation: 'Trả lời cho câu hỏi nguyên nhân "Why" (Tại sao) luôn bắt đầu bằng liên từ chỉ lý do "Because" (Bởi vì).'
+            },
+            {
+                id: 70, exam: 9, type: 'choice', icon: '📅', typeLabel: 'Grammar Choice (Chọn đáp án đúng)',
+                question: 'Christmas Day is on December ________.',
+                options: [
+                    { key: 'A', text: 'twenty-five' },
+                    { key: 'B', text: 'twenty-fiveth' },
+                    { key: 'C', text: 'twenty-fifth' },
+                    { key: 'D', text: 'twentieth' }
+                ],
+                correct: 'C',
+                explanation: 'Ngày 25 được viết dưới dạng số thứ tự là "twenty-fifth".'
+            },
+            {
+                id: 71, exam: 9, type: 'choice', icon: '👧', typeLabel: 'Grammar Choice (Chọn đáp án đúng)',
+                question: '_________ Children’s Day? - It’s on June 1st.',
+                options: [
+                    { key: 'A', text: 'What\'s' },
+                    { key: 'B', text: 'When\'s' },
+                    { key: 'C', text: 'Where\'s' },
+                    { key: 'D', text: 'How\'s' }
+                ],
+                correct: 'B',
+                explanation: 'Câu trả lời có ngày tháng cụ thể "June 1st" nên ta dùng từ hỏi thời gian "When\'s" (Khi nào).'
+            },
+            {
+                id: 72, exam: 9, type: 'choice', icon: '🏫', typeLabel: 'Grammar Choice (Chọn đáp án đúng)',
+                question: 'My English class ______ at 8 o’clock.',
+                options: [
+                    { key: 'A', text: 'starts' },
+                    { key: 'B', text: 'start' },
+                    { key: 'C', text: 'starting' },
+                    { key: 'D', text: 'started' }
+                ],
+                correct: 'A',
+                explanation: 'Chủ ngữ ngôi thứ ba số ít "My English class" ở hiện tại đơn yêu cầu động từ thêm "s" => starts.'
+            },
+            {
+                id: 73, exam: 9, type: 'choice', icon: '👑', typeLabel: 'Grammar Choice (Chọn đáp án đúng)',
+                question: 'What’s _______ favourite holiday? - She loves Christmas.',
+                options: [
+                    { key: 'A', text: 'his' },
+                    { key: 'B', text: 'your' },
+                    { key: 'C', text: 'her' },
+                    { key: 'D', text: 'their' }
+                ],
+                correct: 'C',
+                explanation: 'Đại từ nhân xưng ở vế sau là "She" nên tính từ sở hữu tương ứng ở vế trước là "her" (của cô ấy).'
+            },
+            {
+                id: 74, exam: 9, type: 'fill', icon: '🎉', typeLabel: 'Reading and Fill (Điền từ hợp nghĩa)',
+                question: '<b>Đọc đoạn văn của Maya về ngày lễ Tết và điền từ thích hợp vào chỗ trống:</b><br>(Từ gợi ý: <i>exciting, make, invite, watch, singing</i>)<br><br>"New Year\'s Eve is very (1) _______ . We decorate our house with lights."',
+                correct: ['exciting'],
+                explanation: 'Đêm giao thừa vô cùng thú vị và hào hứng (exciting).'
+            },
+            {
+                id: 75, exam: 9, type: 'fill', icon: '🧁', typeLabel: 'Reading and Fill (Điền từ hợp nghĩa)',
+                question: '<b>Maya\'s New Year Passage:</b><br>"We usually (2) _______ some special food."',
+                correct: ['make', 'cook'],
+                explanation: 'Chúng tôi thường làm/nấu (make) một vài món ăn đặc biệt.'
+            },
+            {
+                id: 76, exam: 9, type: 'fill', icon: '👪', typeLabel: 'Reading and Fill (Điền từ hợp nghĩa)',
+                question: '<b>Maya\'s New Year Passage:</b><br>"and (3) _______ our relatives to our house."',
+                correct: ['invite'],
+                explanation: 'Và mời (invite) họ hàng người thân đến chung vui cùng gia đình.'
+            },
+            {
+                id: 77, exam: 9, type: 'fill', icon: '🎆', typeLabel: 'Reading and Fill (Điền từ hợp nghĩa)',
+                question: '<b>Maya\'s New Year Passage:</b><br>"At midnight, we (4) _______ the fireworks."',
+                correct: ['watch'],
+                explanation: 'Vào đúng nửa đêm, cả gia đình cùng nhau xem (watch) pháo hoa rực rỡ.'
+            },
+            {
+                id: 78, exam: 9, type: 'fill', icon: '🎤', typeLabel: 'Reading and Fill (Điền từ hợp nghĩa)',
+                question: '<b>Maya\'s New Year Passage:</b><br>"We also enjoy (5) _______ happy songs together."',
+                correct: ['singing'],
+                explanation: 'Sau giới từ "enjoy" là V-ing, chúng tôi thích cùng nhau ca hát (singing) các ca khúc vui vẻ.'
+            },
+            {
+                id: 79, exam: 9, type: 'reorder', icon: '🏊‍♂️', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'I rarely go swimming in P.E. class.',
+                words: ['I', 'rarely', 'go', 'swimming', 'in', 'P.E.', 'class.'],
+                explanation: 'S + trạng từ tần suất "rarely" + go swimming + cụm thời gian.'
+            },
+            {
+                id: 80, exam: 9, type: 'reorder', icon: '🎄', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'What do people do on Christmas Day?',
+                words: ['What', 'do', 'people', 'do', 'on', 'Christmas', 'Day?'],
+                explanation: 'Câu hỏi hoạt động trong dịp Giáng sinh: What do people do on Christmas Day?'
+            },
+            {
+                id: 81, exam: 9, type: 'reorder', icon: '🗺️', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'Why do you like Geography?',
+                words: ['Why', 'do', 'you', 'like', 'Geography?'],
+                explanation: 'Hỏi lý do yêu thích môn Địa lý: Why do you like Geography?'
+            },
+            {
+                id: 82, exam: 9, type: 'reorder', icon: '🎈', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'Could you blow up the balloons?',
+                words: ['Could', 'you', 'blow', 'up', 'the', 'balloons?'],
+                explanation: 'Lời yêu cầu lịch sự: Could you + V nguyên mẫu "blow up the balloons"?'
+            },
+            {
+                id: 83, exam: 9, type: 'reorder', icon: '🧧', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'People always give lucky money to kids at Tet.',
+                words: ['People', 'always', 'give', 'lucky', 'money', 'to', 'kids', 'at', 'Tet.'],
+                explanation: 'Give lucky money to kids: tặng tiền lì xì cho trẻ nhỏ dịp Tết.'
+            },
+
+            // ===================================
+            // ĐỀ ÔN TẬP HÈ - ĐỀ 10
+            // ===================================
+            {
+                id: 84, exam: 10, type: 'choice', icon: '🎒', typeLabel: 'Listening Photo Match (Nghe chọn tranh)',
+                question: '<b>Nghe mô tả đồ dùng và chọn hình phù hợp:</b> "Jane is packing a sleeping bag for her camping trip."',
+                audioText: 'Jane is packing a sleeping bag for her camping trip.',
+                options: [
+                    { key: 'A', text: '🎒 Sleeping Bag (Túi ngủ)' },
+                    { key: 'B', text: '🔦 Flashlight (Đèn pin)' },
+                    { key: 'C', text: '🔥 Matches (Hộp diêm)' }
+                ],
+                correct: 'A',
+                explanation: 'sleeping bag có nghĩa là chiếc túi ngủ ấm áp khi đi dã ngoại ngoại ô.'
+            },
+            {
+                id: 85, exam: 10, type: 'choice', icon: '🤧', typeLabel: 'Listening Photo Match (Nghe chọn tranh)',
+                question: '<b>Nghe và chọn biểu cảm đúng:</b> "Sue feels stuffed up because she has a cold."',
+                audioText: 'Sue feels stuffed up because she has a cold.',
+                options: [
+                    { key: 'A', text: '😃 Happy (Vui vẻ)' },
+                    { key: 'B', text: '🤧 Stuffed up (Nghẹt mũi/Khó thở)' },
+                    { key: 'C', text: '🥱 Tired (Mệt mỏi)' }
+                ],
+                correct: 'B',
+                explanation: 'stuffed up có nghĩa là bị ngạt mũi do cúm hoặc cảm lạnh.'
+            },
+            {
+                id: 86, exam: 10, type: 'choice', icon: '🧥', typeLabel: 'Listening Photo Match (Nghe chọn tranh)',
+                question: '<b>Nghe lời khuyên sức khoẻ đúng:</b> "Jack should wear a warm coat when going out in winter."',
+                audioText: 'Jack should wear a warm coat when going out in winter.',
+                options: [
+                    { key: 'A', text: '🦷 Go to the dentist (Khám răng)' },
+                    { key: 'B', text: '🛌 Get some rest (Nghỉ ngơi)' },
+                    { key: 'C', text: '🧥 Wear a coat (Mặc áo khoác)' }
+                ],
+                correct: 'C',
+                explanation: 'wear a warm coat có nghĩa là mặc chiếc áo khoác dày ấm.'
+            },
+            {
+                id: 87, exam: 10, type: 'choice', icon: '❄️', typeLabel: 'Listening Photo Match (Nghe chọn tranh)',
+                question: '<b>Nghe mô tả thời tiết Toronto:</b> "It is snowy and very cold in Toronto in the winter."',
+                audioText: 'It is snowy and very cold in Toronto in the winter.',
+                options: [
+                    { key: 'A', text: '🌧️ Rainy (Mưa rào)' },
+                    { key: 'B', text: '❄️ Snowy (Tuyết rơi)' },
+                    { key: 'C', text: '☀️ Sunny (Nắng ráo)' }
+                ],
+                correct: 'B',
+                explanation: 'snowy miêu tả thời tiết ngày đông đầy tuyết trắng rơi.'
+            },
+            {
+                id: 88, exam: 10, type: 'choice', icon: '👨‍✈️', typeLabel: 'Listening Photo Match (Nghe chọn tranh)',
+                question: '<b>Nghe mô tả công việc tương lai của Bill:</b> "Bill would like to fly spaceships and be an astronaut in the future."',
+                audioText: 'Bill would like to fly spaceships and be an astronaut in the future.',
+                options: [
+                    { key: 'A', text: '👨‍✈️ Pilot (Phi công)' },
+                    { key: 'B', text: '🚀 Astronaut (Phi hành gia)' },
+                    { key: 'C', text: '👨‍🎨 Artist (Hoạ sĩ)' }
+                ],
+                correct: 'B',
+                explanation: 'Astronaut (Phi hành gia) là người điều khiển tàu vũ trụ bay vào các hành tinh xa xôi.'
+            },
+            {
+                id: 89, exam: 10, type: 'choice', icon: '🩺', typeLabel: 'Listening True / False (Đúng hay Sai)',
+                question: '<b>Nghe đoạn hội thoại và xác định Đúng/Sai:</b><br>"Doctor: What\'s the matter, Daisy? Daisy: I feel stuffed up. Doctor: You have a cold. You should get some rest."<br><br><b>Daisy feels stuffed up.</b>',
+                audioText: 'Doctor: What is the matter, Daisy? Daisy: I feel stuffed up. Doctor: You have a cold. You should get some rest.',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Hội thoại ghi nhận Daisy trả lời: "I feel stuffed up", nên nhận định này hoàn toàn Đúng.'
+            },
+            {
+                id: 90, exam: 10, type: 'choice', icon: '🛌', typeLabel: 'Listening True / False (Đúng hay Sai)',
+                question: '<b>Daisy should get some rest.</b>',
+                audioText: 'Doctor: What is the matter, Daisy? Daisy: I feel stuffed up. Doctor: You have a cold. You should get some rest.',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Bác sĩ khuyên: "You should get some rest" nên đây là thông tin Đúng.'
+            },
+            {
+                id: 91, exam: 10, type: 'choice', icon: '🇮🇹', typeLabel: 'Listening True / False (Đúng hay Sai)',
+                question: '<b>Nghe đoạn văn sau và chọn Đúng/Sai:</b><br>"Last month, David went to Italy with his family. They traveled by plane and visited the historic river."<br><br><b>David went to Italy with his family last month.</b>',
+                audioText: 'Last month, David went to Italy with his family. They traveled by plane and visited the historic river.',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Đoạn nghe có câu: "Last month, David went to Italy with his family" => Đúng.'
+            },
+            {
+                id: 92, exam: 10, type: 'choice', icon: '✈️', typeLabel: 'Listening True / False (Đúng hay Sai)',
+                question: '<b>David’s family went to Italy by plane.</b>',
+                audioText: 'They traveled by plane and visited the historic river.',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Họ di chuyển bằng máy bay (traveled by plane) => Đúng.'
+            },
+            {
+                id: 93, exam: 10, type: 'choice', icon: '🌊', typeLabel: 'Listening True / False (Đúng hay Sai)',
+                question: '<b>David’s family visited the river.</b>',
+                audioText: 'They traveled by plane and visited the historic river.',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Họ có tham quan dòng sông lịch sử tuyệt đẹp tại Ý (visited the historic river) => Đúng.'
+            },
+            {
+                id: 94, exam: 10, type: 'choice', icon: '❄️', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: 'What’s the weather like in Ha Noi in winter?',
+                options: [
+                    { key: 'A', text: 'dry – cold' },
+                    { key: 'B', text: 'rainy – hot' },
+                    { key: 'C', text: 'sunny – warm' }
+                ],
+                correct: 'A',
+                explanation: 'Thời tiết mùa đông ở Hà Nội đặc trưng là khô và lạnh hanh (dry - cold).'
+            },
+            {
+                id: 95, exam: 10, type: 'choice', icon: '✈️', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: 'I ________ to be a pilot in the future.',
+                options: [
+                    { key: 'A', text: 'would like' },
+                    { key: 'B', text: 'will like' },
+                    { key: 'C', text: 'wanting' }
+                ],
+                correct: 'A',
+                explanation: 'Cấu trúc ước muốn lịch sự: "would like to be" (mong muốn được làm nghề gì tương lai).'
+            },
+            {
+                id: 96, exam: 10, type: 'choice', icon: '✍️', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: 'I enjoy writing stories so I want to be a ___________.',
+                options: [
+                    { key: 'A', text: 'writer' },
+                    { key: 'B', text: 'singer' },
+                    { key: 'C', text: 'pilot' }
+                ],
+                correct: 'A',
+                explanation: 'Người thích viết lách sáng tác câu chuyện thì muốn trở thành nhà văn (writer).'
+            },
+            {
+                id: 97, exam: 10, type: 'choice', icon: '🇺🇸', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: 'What’s the weather ___________ in New York in the winter?',
+                options: [
+                    { key: 'A', text: 'look' },
+                    { key: 'B', text: 'like' },
+                    { key: 'C', text: 'feels' }
+                ],
+                correct: 'B',
+                explanation: 'Cấu trúc hỏi thời tiết: "What is the weather like...?"'
+            },
+            {
+                id: 98, exam: 10, type: 'choice', icon: '👷', typeLabel: 'Multiple Choice (Chọn đáp án đúng)',
+                question: 'In the future, many people will be _________.',
+                options: [
+                    { key: 'A', text: 'engines' },
+                    { key: 'B', text: 'engineers' },
+                    { key: 'C', text: 'english' }
+                ],
+                correct: 'B',
+                explanation: '"engineers" là kỹ sư (danh từ chỉ nghề nghiệp số nhiều phù hợp ngữ cảnh).'
+            },
+            {
+                id: 99, exam: 10, type: 'choice', icon: '🏥', typeLabel: 'Reading True / False (Đọc hiểu Đúng/Sai)',
+                question: '<b>Đọc đoạn văn của Vicky và đánh giá câu khẳng định:</b><br>"Vicky is planning her family\'s schedule for tomorrow. Her mom is going to visit her grandparents in Canada. Her dad is going to drive her mom to the airport, but he is not going to Canada. Vicky is going to stay at home because her little brother is not well; he has a toothache and needs to see a dentist tomorrow morning."<br><br><b>Vicky is going to stay at home tomorrow.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Trong bài có câu: "Vicky is going to stay at home..." nên câu này Đúng.'
+            },
+            {
+                id: 100, exam: 10, type: 'choice', icon: '🇨🇦', typeLabel: 'Reading True / False (Đọc hiểu Đúng/Sai)',
+                question: '<b>Her mom is going to visit her grandparents in Canada.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Trong bài viết: "Her mom is going to visit her grandparents in Canada" => Đúng.'
+            },
+            {
+                id: 101, exam: 10, type: 'choice', icon: '🚗', typeLabel: 'Reading True / False (Đọc hiểu Đúng/Sai)',
+                question: '<b>Vicky’s dad is going to go to Canada with her mom.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'F',
+                explanation: 'Bài viết chỉ rõ: "but he is not going to Canada" (bố đưa mẹ ra sân bay chứ không đi cùng sang Canada).'
+            },
+            {
+                id: 102, exam: 10, type: 'choice', icon: '👦', typeLabel: 'Reading True / False (Đọc hiểu Đúng/Sai)',
+                question: '<b>Vicky’s brother is not well.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Đoạn văn viết: "because her little brother is not well" => Đúng.'
+            },
+            {
+                id: 103, exam: 10, type: 'choice', icon: '🦷', typeLabel: 'Reading True / False (Đọc hiểu Đúng/Sai)',
+                question: '<b>Her brother is going to see a dentist tomorrow morning.</b>',
+                options: [
+                    { key: 'T', text: 'TRUE (ĐÚNG)' },
+                    { key: 'F', text: 'FALSE (SAI)' }
+                ],
+                correct: 'T',
+                explanation: 'Em trai bị đau răng và cần đi gặp bác sĩ nha khoa vào ngày mai: "needs to see a dentist tomorrow morning" => Đúng.'
+            },
+            {
+                id: 104, exam: 10, type: 'reorder', icon: '🎭', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'Will you be an actor in the future?',
+                words: ['Will', 'you', 'be', 'an', 'actor', 'in', 'the', 'future?'],
+                explanation: 'Will + S + be + danh từ chỉ nghề nghiệp + in the future?'
+            },
+            {
+                id: 105, exam: 10, type: 'reorder', icon: '🇻🇳', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'What do people in Viet Nam usually eat for breakfast?',
+                words: ['What', 'do', 'people', 'in', 'Viet', 'Nam', 'usually', 'eat', 'for', 'breakfast?'],
+                explanation: 'Hỏi thói quen ăn sáng ở Việt Nam: What do people in Viet Nam usually eat for breakfast?'
+            },
+            {
+                id: 106, exam: 10, type: 'reorder', icon: '🌱', typeLabel: 'Sentence Builder (Sắp xếp câu)',
+                sentence: 'We are going to plant some plants next Sunday.',
+                words: ['We', 'are', 'going', 'to', 'plant', 'some', 'plants', 'next', 'Sunday.'],
+                explanation: 'We + are going to + V (plant some plants) + trạng ngữ thời gian.'
+            }
+        ];
+    </script>
+
+    <!-- JS APP LOGIC ENGINE -->
+    <script>
+        let currentExam = null; 
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let selectedOption = null;
+        let isSubmitted = false;
+
+        // Reordering specific variables
+        let activeReorderWords = [];
+        let poolReorderWords = [];
+
+        function triggerConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function triggerStarsEffect() {
+            var duration = 2.5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#FFE853', '#FFBE53', '#FFA253']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#FFE853', '#FFBE53', '#FFA253']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                
+                // Set voice
+                const voices = window.speechSynthesis.getVoices();
+                const englishVoice = voices.find(v => v.lang.startsWith('en'));
+                if (englishVoice) {
+                    utterance.voice = englishVoice;
+                }
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Speech synthesis is not supported in this browser. The text is:\n" + text);
+            }
+        }
+
+        // Initialize voice cache for browser load
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
+        }
+
+        function goToHome() {
+            currentExam = null;
+            currentQuestions = [];
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            incorrectCount = 0;
+            selectedOption = null;
+            isSubmitted = false;
+
+            document.getElementById('header-stats').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-score').classList.add('hidden');
+        }
+
+        function startExam(examId) {
+            const nameField = document.getElementById('player-name').value.trim();
+            const playerName = nameField ? nameField : "Hiệp sĩ Anh ngữ";
+
+            currentExam = examId;
+            correctCount = 0;
+            incorrectCount = 0;
+            score = 0;
+            currentIndex = 0;
+
+            if (examId === 'mix') {
+                currentQuestions = [...QUESTIONS].sort(() => 0.5 - Math.random()).slice(0, 15);
+            } else {
+                currentQuestions = QUESTIONS.filter(q => q.exam === examId);
+            }
+
+            document.getElementById('header-stats').classList.remove('hidden');
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+            document.getElementById('screen-score').classList.add('hidden');
+
+            document.getElementById('game-player-display').innerText = `Sĩ tử: ${playerName}`;
+            document.getElementById('game-exam-badge').innerText = examId === 'mix' ? "TỔNG HỢP" : `ĐỀ ÔN ${examId}`;
+
+            updateHeaderStats();
+            loadQuestion(currentIndex);
+        }
+
+        function loadQuestion(index) {
+            selectedOption = null;
+            isSubmitted = false;
+            activeReorderWords = [];
+
+            const q = currentQuestions[index];
+            const workspace = document.getElementById('answer-workspace');
+            workspace.innerHTML = '';
+
+            // Update Progress UI
+            document.getElementById('question-index-display').innerText = `Question ${index + 1} / ${currentQuestions.length}`;
+            const percent = Math.round((index / currentQuestions.length) * 100);
+            document.getElementById('question-progress-percent').innerText = `${percent}% Completed`;
+            document.getElementById('game-progress-bar').style.width = `${percent}%`;
+
+            document.getElementById('question-icon').innerText = q.icon;
+            document.getElementById('question-type-label').innerText = q.typeLabel;
+            document.getElementById('question-text').innerHTML = q.question;
+
+            document.getElementById('feedback-panel').classList.add('hidden');
+            document.getElementById('action-footer').classList.remove('hidden');
+
+            // Toggle Audio / Speech Synthesis widget if applicable
+            const listenWidget = document.getElementById('listening-widget');
+            if (q.audioText) {
+                listenWidget.classList.remove('hidden');
+                document.getElementById('btn-audio-speak').onclick = function() {
+                    speakText(q.audioText);
+                };
+            } else {
+                listenWidget.classList.add('hidden');
+            }
+
+            // Theme customizations based on exam ID
+            let badgeBg = 'bg-brand-pastelBlue';
+            let badgeText = 'text-brand-primary';
+            if (q.exam === 7) {
+                badgeBg = 'bg-brand-pastelGreen';
+                badgeText = 'text-brand-secondary';
+            } else if (q.exam === 8) {
+                badgeBg = 'bg-brand-pastelRed';
+                badgeText = 'text-brand-accent';
+            } else if (q.exam === 9) {
+                badgeBg = 'bg-brand-pastelYellow';
+                badgeText = 'text-amber-800';
+            }
+            document.getElementById('game-exam-badge').className = `${badgeBg} ${badgeText} text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wider`;
+
+            // Dynamic view loading
+            if (q.type === 'choice') {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.id = `opt-${opt.key}`;
+                    btn.onclick = () => selectOption(opt.key);
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-purple-100 bg-white hover:border-brand-primary/50 hover:bg-purple-50/20 active:scale-[0.99] transition duration-200 flex items-center gap-3 font-semibold shadow-sm';
+                    
+                    const badge = document.createElement('span');
+                    badge.id = `badge-${opt.key}`;
+                    badge.className = 'w-8 h-8 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center font-bold text-gray-500 text-sm flex-shrink-0';
+                    badge.innerText = opt.key;
+
+                    const text = document.createElement('span');
+                    text.className = 'text-gray-700 font-extrabold';
+                    text.innerText = opt.text;
+
+                    btn.appendChild(badge);
+                    btn.appendChild(text);
+                    grid.appendChild(btn);
+                });
+                workspace.appendChild(grid);
+                document.getElementById('btn-submit').classList.remove('hidden');
+            }
+            else if (q.type === 'fill') {
+                const container = document.createElement('div');
+                container.className = 'max-w-md mx-auto py-4 space-y-4';
+
+                if (q.questionLabel) {
+                    const label = document.createElement('div');
+                    label.className = 'text-sm font-bold text-gray-600 mb-1';
+                    label.innerHTML = q.questionLabel;
+                    container.appendChild(label);
+                }
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'fill-answer-input';
+                input.placeholder = 'Type your answer here...';
+                input.className = 'w-full p-4 border-2 border-purple-100 bg-white rounded-2xl outline-none focus:border-brand-primary transition font-extrabold text-center text-xl text-brand-primary tracking-wide shadow-sm';
+                input.onkeypress = function(e) {
+                    if (e.key === 'Enter') submitAnswer();
+                };
+
+                container.appendChild(input);
+                workspace.appendChild(container);
+                document.getElementById('btn-submit').classList.remove('hidden');
+
+                setTimeout(() => input.focus(), 200);
+            }
+            else if (q.type === 'reorder') {
+                // Sắp xếp các từ tương tác trực quan
+                poolReorderWords = [...q.words].sort(() => 0.5 - Math.random());
+
+                const container = document.createElement('div');
+                container.className = 'space-y-6 py-4';
+
+                // Slot displaying built answer
+                const outputArea = document.createElement('div');
+                outputArea.id = 'reorder-output-area';
+                outputArea.className = 'min-h-16 p-4 rounded-2xl border-2 border-dashed border-purple-200 bg-purple-50/30 flex flex-wrap gap-2 items-center justify-center';
+                container.appendChild(outputArea);
+
+                // Word Pool Chips
+                const poolTitle = document.createElement('div');
+                poolTitle.className = 'text-xs font-black text-gray-400 uppercase text-center tracking-wider';
+                poolTitle.innerText = 'Bấm vào các từ bên dưới để ghép câu:';
+                container.appendChild(poolTitle);
+
+                const poolArea = document.createElement('div');
+                poolArea.id = 'reorder-pool-area';
+                poolArea.className = 'flex flex-wrap gap-2 justify-center';
+                
+                poolReorderWords.forEach((word, index) => {
+                    const chip = document.createElement('button');
+                    chip.id = `chip-pool-${index}`;
+                    chip.onclick = () => addWordToSentence(word, index);
+                    chip.className = 'word-chip bg-white border-2 border-purple-100 hover:border-brand-primary hover:shadow px-4 py-2 rounded-xl font-bold text-gray-700 transition active:scale-95 shadow-sm';
+                    chip.innerText = word;
+                    poolArea.appendChild(chip);
+                });
+
+                container.appendChild(poolArea);
+                workspace.appendChild(container);
+                document.getElementById('btn-submit').classList.remove('hidden');
+            }
+            else if (q.type === 'flashcard') {
+                // Interactive 3D flip-card for descriptive questions
+                const wrapper = document.createElement('div');
+                wrapper.className = 'max-w-xl mx-auto py-2 flex flex-col items-center gap-6';
+
+                const flipCard = document.createElement('div');
+                flipCard.id = 'my-flip-card';
+                flipCard.className = 'flip-card w-full h-64 cursor-pointer relative';
+                flipCard.onclick = () => flipTheCard();
+
+                const inner = document.createElement('div');
+                inner.className = 'flip-card-inner w-full h-full duration-500 relative transform-gpu';
+
+                // Front Card
+                const front = document.createElement('div');
+                front.className = 'flip-card-front absolute inset-0 w-full h-full bg-gradient-to-tr from-purple-50 to-white border-2 border-purple-100 rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-md space-y-4';
+                front.innerHTML = `
+                    <div class="text-4xl">📚</div>
+                    <div class="text-base sm:text-lg font-bold text-gray-800 leading-relaxed px-4">
+                        ${q.question}
+                    </div>
+                    <div class="text-xs font-black text-brand-secondary uppercase tracking-widest bg-purple-100 px-3 py-1 rounded-full animate-pulse">
+                        Nhấn để lật xem đáp án mẫu
+                    </div>
+                `;
+
+                // Back Card
+                const back = document.createElement('div');
+                back.className = 'flip-card-back absolute inset-0 w-full h-full bg-white border-2 border-emerald-200 rounded-3xl p-6 flex flex-col justify-between shadow-md';
+                
+                const backContent = document.createElement('div');
+                backContent.className = 'overflow-y-auto max-h-40 text-sm sm:text-base font-bold text-gray-700 whitespace-pre-line text-center leading-relaxed pr-2 flex items-center justify-center h-full';
+                backContent.innerHTML = q.back;
+
+                const backFooter = document.createElement('div');
+                backFooter.className = 'text-center text-xs font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 py-1.5 rounded-full mt-2';
+                backFooter.innerText = 'Đáp án mẫu hướng dẫn chi tiết';
+
+                back.appendChild(backContent);
+                back.appendChild(backFooter);
+
+                inner.appendChild(front);
+                inner.appendChild(back);
+                flipCard.appendChild(inner);
+                wrapper.appendChild(flipCard);
+
+                // Bottom Help Info
+                const info = document.createElement('div');
+                info.id = 'flashcard-instruction';
+                info.className = 'text-xs text-center text-gray-400 font-bold';
+                info.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Con tự trả lời ra nháp, lật thẻ kiểm tra, rồi nhấn 2 nút phía dưới để tự chấm điểm nhé!';
+                wrapper.appendChild(info);
+
+                // Self Assessment Buttons
+                const gradeDiv = document.createElement('div');
+                gradeDiv.id = 'flashcard-self-grading';
+                gradeDiv.className = 'hidden flex gap-4 w-full mt-2 animate-fade-in';
+
+                const btnCorrect = document.createElement('button');
+                btnCorrect.onclick = () => selfGrade(true);
+                btnCorrect.className = 'flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg shadow-emerald-100 transition duration-150 active:scale-95 flex items-center justify-center gap-2';
+                btnCorrect.innerHTML = '<i class="fa-solid fa-check text-lg"></i> Con làm đúng!';
+
+                const btnIncorrect = document.createElement('button');
+                btnIncorrect.onclick = () => selfGrade(false);
+                btnIncorrect.className = 'flex-1 bg-rose-500 hover:bg-rose-600 text-white font-black py-3.5 px-4 rounded-2xl shadow-lg shadow-rose-100 transition duration-150 active:scale-95 flex items-center justify-center gap-2';
+                btnIncorrect.innerHTML = '<i class="fa-solid fa-xmark text-lg"></i> Chưa đúng lắm';
+
+                gradeDiv.appendChild(btnCorrect);
+                gradeDiv.appendChild(btnIncorrect);
+                wrapper.appendChild(gradeDiv);
+
+                workspace.appendChild(wrapper);
+
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+        }
+
+        // Add word chip to sentence building area
+        function addWordToSentence(word, index) {
+            if (isSubmitted) return;
+
+            // Hide word from pool
+            document.getElementById(`chip-pool-${index}`).classList.add('invisible', 'pointer-events-none');
+
+            // Render word in output area
+            const outputArea = document.getElementById('reorder-output-area');
+            const outputChip = document.createElement('button');
+            outputChip.id = `chip-output-${index}`;
+            outputChip.className = 'word-chip bg-brand-primary text-white border-2 border-brand-primary px-4 py-2 rounded-xl font-bold transition active:scale-95 shadow-md';
+            outputChip.innerText = word;
+            
+            // Allow returning word back to pool
+            outputChip.onclick = () => {
+                if (isSubmitted) return;
+                outputChip.remove();
+                document.getElementById(`chip-pool-${index}`).classList.remove('invisible', 'pointer-events-none');
+                
+                // Keep activeReorderWords state correct
+                activeReorderWords = activeReorderWords.filter(item => item.index !== index);
+            };
+
+            outputArea.appendChild(outputChip);
+            activeReorderWords.push({ word, index });
+        }
+
+        function selectOption(key) {
+            if (isSubmitted) return;
+
+            const q = currentQuestions[currentIndex];
+            q.options.forEach(opt => {
+                const btn = document.getElementById(`opt-${opt.key}`);
+                const b = document.getElementById(`badge-${opt.key}`);
+                if (btn) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-purple-100 bg-white hover:border-brand-primary/50 hover:bg-purple-50/20 active:scale-[0.99] transition duration-200 flex items-center gap-3 font-semibold shadow-sm';
+                    b.className = 'w-8 h-8 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center font-bold text-gray-500 text-sm flex-shrink-0';
+                }
+            });
+
+            selectedOption = key;
+
+            const selectedBtn = document.getElementById(`opt-${key}`);
+            const selectedBadge = document.getElementById(`badge-${key}`);
+            if (selectedBtn) {
+                selectedBtn.className = 'w-full text-left p-4 rounded-2xl border-2 border-brand-primary bg-purple-50/30 active:scale-[0.99] transition duration-200 flex items-center gap-3 font-semibold shadow-sm';
+                selectedBadge.className = 'w-8 h-8 rounded-xl bg-brand-primary text-white border border-brand-primary flex items-center justify-center font-bold text-sm flex-shrink-0';
+            }
+        }
+
+        function flipTheCard() {
+            const card = document.getElementById('my-flip-card');
+            if (card) {
+                card.classList.toggle('flipped');
+                
+                const isFlipped = card.classList.contains('flipped');
+                const gradeDiv = document.getElementById('flashcard-self-grading');
+                const instruction = document.getElementById('flashcard-instruction');
+                
+                if (isFlipped && gradeDiv) {
+                    gradeDiv.classList.remove('hidden');
+                    if (instruction) instruction.classList.add('hidden');
+                    document.getElementById('action-footer').classList.add('hidden');
+                }
+            }
+        }
+
+        function selfGrade(isCorrect) {
+            isSubmitted = true;
+            const q = currentQuestions[currentIndex];
+
+            if (isCorrect) {
+                score += 10;
+                correctCount++;
+                triggerConfetti();
+                showFeedback(true, "Tuyệt vời! Con đã trả lời chính xác.", q.back);
+            } else {
+                incorrectCount++;
+                showFeedback(false, "Đừng nản chí! Hãy tham khảo cách giải bên dưới nhé.", q.back);
+            }
+            updateHeaderStats();
+        }
+
+        function submitAnswer() {
+            if (isSubmitted) return;
+
+            const q = currentQuestions[currentIndex];
+
+            if (q.type === 'choice') {
+                if (!selectedOption) {
+                    alert("Con vui lòng chọn một câu trả lời nhé!");
+                    return;
+                }
+
+                isSubmitted = true;
+                const isCorrect = (selectedOption === q.correct);
+
+                q.options.forEach(opt => {
+                    const btn = document.getElementById(`opt-${opt.key}`);
+                    const badge = document.getElementById(`badge-${opt.key}`);
+                    
+                    if (opt.key === q.correct) {
+                        btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center gap-3 font-semibold shadow-sm';
+                        badge.className = 'w-8 h-8 rounded-xl bg-emerald-500 text-white border border-emerald-500 flex items-center justify-center font-bold text-sm flex-shrink-0';
+                    } else if (opt.key === selectedOption) {
+                        btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex items-center gap-3 font-semibold shadow-sm';
+                        badge.className = 'w-8 h-8 rounded-xl bg-rose-500 text-white border border-rose-500 flex items-center justify-center font-bold text-sm flex-shrink-0';
+                    }
+                });
+
+                if (isCorrect) {
+                    score += 10;
+                    correctCount++;
+                    triggerConfetti();
+                    showFeedback(true, "Amazing! You are correct.", q.explanation);
+                } else {
+                    incorrectCount++;
+                    showFeedback(false, "Chưa đúng rồi. Con xem giải thích để học thêm nhé!", q.explanation);
+                }
+            }
+            else if (q.type === 'fill') {
+                const input = document.getElementById('fill-answer-input');
+                const rawVal = input.value.trim().toLowerCase();
+
+                if (rawVal === '') {
+                    alert("Con hãy điền câu trả lời nhé!");
+                    return;
+                }
+
+                isSubmitted = true;
+                // Normalize and compare
+                const standardAns = rawVal.replace(/\s+/g, '');
+                const matched = q.correct.some(opt => {
+                    return standardAns === opt.toLowerCase().replace(/\s+/g, '');
+                });
+
+                if (matched) {
+                    input.className = 'w-full p-4 border-2 border-emerald-500 bg-emerald-50 text-emerald-800 rounded-2xl outline-none transition font-extrabold text-center text-xl tracking-wide shadow-sm';
+                    score += 10;
+                    correctCount++;
+                    triggerConfetti();
+                    showFeedback(true, `Tuyệt vời! Đáp án đúng là: ${q.correct[0]}`, q.explanation);
+                } else {
+                    input.className = 'w-full p-4 border-2 border-rose-500 bg-rose-50 text-rose-800 rounded-2xl outline-none transition font-extrabold text-center text-xl tracking-wide shadow-sm';
+                    incorrectCount++;
+                    showFeedback(false, `Chưa chính xác. Đáp án đúng của câu này là: ${q.correct[0]}`, q.explanation);
+                }
+            }
+            else if (q.type === 'reorder') {
+                if (activeReorderWords.length < q.words.length) {
+                    alert("Con cần chọn đầy đủ các từ để ghép thành câu nhé!");
+                    return;
+                }
+
+                isSubmitted = true;
+                const constructedSentence = activeReorderWords.map(item => item.word).join(' ').trim().toLowerCase();
+                const targetSentence = q.sentence.trim().toLowerCase();
+
+                // Clean punctuation for safer matching
+                const cleanStr = (str) => str.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g,"").replace(/\s+/g, "");
+
+                const isCorrect = cleanStr(constructedSentence) === cleanStr(targetSentence);
+
+                const outputArea = document.getElementById('reorder-output-area');
+                if (isCorrect) {
+                    outputArea.className = 'min-h-16 p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex flex-wrap gap-2 items-center justify-center';
+                    score += 10;
+                    correctCount++;
+                    triggerConfetti();
+                    showFeedback(true, "Xinh đẹp! Con ghép hoàn toàn chính xác.", q.explanation);
+                } else {
+                    outputArea.className = 'min-h-16 p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex flex-wrap gap-2 items-center justify-center';
+                    incorrectCount++;
+                    showFeedback(false, `Chưa chính xác rồi. Câu đúng là: "${q.sentence}"`, q.explanation);
+                }
+            }
+
+            updateHeaderStats();
+        }
+
+        function showFeedback(isCorrect, title, explanation) {
+            const panel = document.getElementById('feedback-panel');
+            const pTitle = document.getElementById('feedback-title');
+            const pIcon = document.getElementById('feedback-icon');
+            const pExpl = document.getElementById('feedback-explanation');
+            
+            document.getElementById('action-footer').classList.add('hidden');
+            panel.classList.remove('hidden');
+
+            if (isCorrect) {
+                panel.className = "border-t border-emerald-100 bg-emerald-50/40 p-6 transition-all duration-300 rounded-b-3xl";
+                pTitle.className = "font-black text-lg text-emerald-800";
+                pTitle.innerText = title;
+                pIcon.innerText = "🎉";
+            } else {
+                panel.className = "border-t border-rose-100 bg-rose-50/40 p-6 transition-all duration-300 rounded-b-3xl";
+                pTitle.className = "font-black text-lg text-rose-800";
+                pTitle.innerText = title;
+                pIcon.innerText = "💡";
+            }
+
+            pExpl.innerHTML = explanation;
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion(currentIndex);
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function updateHeaderStats() {
+            document.getElementById('header-score').innerText = `${score} pts`;
+            document.getElementById('header-progress').innerText = `${currentIndex}/${currentQuestions.length}`;
+            
+            document.getElementById('stats-correct').innerText = correctCount;
+            document.getElementById('stats-incorrect').innerText = incorrectCount;
+        }
+
+        function showFinalScore() {
+            document.getElementById('header-stats').classList.add('hidden');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-score').classList.remove('hidden');
+
+            const name = document.getElementById('player-name').value.trim() || "Hiệp sĩ Anh ngữ";
+            document.getElementById('score-player-name').innerText = name;
+            document.getElementById('score-total').innerText = score;
+            document.getElementById('score-correct-count').innerText = correctCount;
+            document.getElementById('score-incorrect-count').innerText = incorrectCount;
+
+            const percent = (correctCount / currentQuestions.length) * 100;
+            const starsContainer = document.getElementById('stars-container');
+            const evalText = document.getElementById('evaluation-text');
+            starsContainer.innerHTML = '';
+
+            let starsNum = 1;
+            let ratingMessage = "Cố lên con nhé! Hãy thử lại để rèn luyện tiếng Anh tốt hơn!";
+
+            if (percent === 100) {
+                starsNum = 3;
+                ratingMessage = "Con xuất sắc vô địch! Toàn bộ bài thi đều chính xác 100%!";
+                triggerStarsEffect();
+            } else if (percent >= 75) {
+                starsNum = 3;
+                ratingMessage = "Đỉnh của chóp! Con đã nắm vô cùng vững các chủ điểm Ngữ pháp, Từ vựng.";
+                triggerStarsEffect();
+            } else if (percent >= 50) {
+                starsNum = 2;
+                ratingMessage = "Khá tốt! Con đọc lại các giải thích để ghi nhớ sâu các lỗi sai nhé.";
+                triggerConfetti();
+            }
+
+            for (let i = 0; i < 3; i++) {
+                const star = document.createElement('i');
+                if (i < starsNum) {
+                    star.className = 'fa-solid fa-star';
+                } else {
+                    star.className = 'fa-regular fa-star text-gray-200';
+                }
+                starsContainer.appendChild(star);
+            }
+
+            evalText.innerText = ratingMessage;
+
+            document.getElementById('btn-replay').onclick = function() {
+                startExam(currentExam);
+            };
+        }
+
+        function confirmExitGame() {
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function confirmExitToHome() {
+            closeConfirmModal();
+            goToHome();
+        }
+    </script>
+</body>
+</html>
